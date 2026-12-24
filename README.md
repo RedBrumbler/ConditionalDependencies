@@ -4,32 +4,39 @@ A header-only C++20 library for exposing and looking up optional mod APIs on Que
 
 ## Build and package
 
-With QPM2, CMake 3.25+, Ninja, and PowerShell installed:
+Use QPM2, PowerShell (`pwsh`), CMake 3.25 or later, and Ninja.
+The headers use `modloader::get_files_dir()` from Scotland2. The manifest accepts
+any Scotland2 version (`*`). The test build uses `0.2.0` from the lockfile.
 
 ```sh
-qpm2 restore
 qpm2 ndk resolve -d
-qpm2 build
+qpm2 restore
 qpm2 qpkg
 ```
 
-The build compiles the two existing Android ARM64 test libraries with NDK 29,
-targeting Android API 24. The QPKG contains only the public headers; it does not
-include the test libraries. This package does not produce a QMOD.
+`qpm2 qpkg` builds both Android ARM64 test libraries with NDK 30 and Android
+API 24. Only the public headers and package metadata go into
+`conditional-dependencies.qpkg`.
 
 ## Using the headers
 
-Declare `conditional-dependencies` and `scotland2` in your QPM2 dependencies.
-Scotland2 is also a direct dependency of consumers because the headers call its
-loader API, and QPM2 only copies direct dependencies' binaries into `extern/libs`.
-Link `libsl2.so`, Android logging, and the dynamic loader, and define your mod's
-`MOD_ID` and `VERSION` as string literals before including:
+Add these entries to the `dependencies` object in your mod's `qpm2.json` if
+your build links direct dependencies only.
+
+```json
+{
+  "conditional-dependencies": { "versionRange": "^0.3.1", "qmod": "none" },
+  "scotland2": { "versionRange": "*", "qmod": "none" }
+}
+```
+
+Builds that link transitive dependencies from `toolchain.json` can omit the
+direct Scotland2 entry. Link `libsl2.so`, `log`, and `dl`. Define `MOD_ID` and
+`VERSION` as string literals before including the public header.
 
 ```cpp
 #include "conditional-dependencies/main.hpp"
 ```
-
-The QPM2 include path no longer contains the old `shared/` component.
 
 ## CI
 
