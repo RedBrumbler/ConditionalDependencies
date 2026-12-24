@@ -4,9 +4,9 @@ A header-only C++20 library for exposing and looking up optional mod APIs on Que
 
 ## Build and package
 
-Use QPM2, CMake 3.25 or later, and Ninja. The package accepts Scotland2
-`0.2.x`. If your mod also uses beatsaber-hook, select `^10.1.0` for compatibility
-with Scotland2 `0.2.0`.
+Use QPM2, PowerShell (`pwsh`), CMake 3.25 or later, and Ninja.
+The headers use `modloader::get_files_dir()` from Scotland2. The manifest accepts
+any Scotland2 version (`*`). The test build uses `0.2.0` from the lockfile.
 
 ```sh
 qpm2 ndk resolve -d
@@ -15,7 +15,7 @@ qpm2 qpkg
 ```
 
 `qpm2 qpkg` builds both Android ARM64 test libraries with NDK 30 and Android
-API 29. Only the public headers and package metadata go into
+API 24. Only the public headers and package metadata go into
 `conditional-dependencies.qpkg`.
 
 ## Using the headers
@@ -26,7 +26,7 @@ your build links direct dependencies only.
 ```json
 {
   "conditional-dependencies": { "versionRange": "^0.3.1", "qmod": "none" },
-  "scotland2": { "versionRange": "^0.2.0", "qmod": "none" }
+  "scotland2": { "versionRange": "*", "qmod": "none" }
 }
 ```
 

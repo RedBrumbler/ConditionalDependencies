@@ -9,8 +9,7 @@
   "workspace": {
     "scripts": {
       "build": [
-        "cmake -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -S . -B build",
-        "cmake --build build"
+        "pwsh ./build.ps1"
       ]
     },
     "ndk": "^30.0.16248370",
@@ -19,7 +18,7 @@
   },
   "dependencies": {
     "scotland2": {
-      "versionRange": "^0.2.0",
+      "versionRange": "*",
       "qmod": "none"
     }
   },
