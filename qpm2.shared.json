@@ -5,7 +5,7 @@
     "id": "conditional-dependencies",
     "version": "0.3.1",
     "additionalData": {
-      "description": "",
+      "description": "Header-only C++ API for exposing and finding optional mod functions on Quest.",
       "author": "",
       "license": "",
       "url": "https://github.com/bsq-ports/ConditionalDependencies"
@@ -13,33 +13,28 @@
     "workspace": {
       "scripts": {
         "build": [
-          "pwsh ./build.ps1"
+          "cmake -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -S . -B build",
+          "cmake --build build"
         ]
       },
-      "ndk": "^29.0.0",
-      "outBinaries": [],
+      "ndk": "^30.0.16248370",
       "toolchainOut": "toolchain.json",
       "cmake": false
     },
     "dependencies": {
       "scotland2": {
-        "versionRange": "*",
-        "qmod": "required"
+        "versionRange": "^0.2.0",
+        "qmod": "none"
       }
     },
     "devDependencies": {},
     "dependenciesDirectory": "extern",
-    "sharedDirectory": "shared",
-    "compileOptions": {
-      "includePaths": [
-        ""
-      ]
-    }
+    "sharedDirectory": "shared"
   },
   "restoredDependencies": {
     "scotland2": {
-      "restoredVersion": "0.1.7",
-      "qpkgChecksum": "ac4538913a8ee28cdf85783599093fac23f6bbc086d3e6b8016ef944f2f14220",
+      "restoredVersion": "0.2.0",
+      "qpkgChecksum": "8beee8a6bda628d0aec930e28c8fbf5a826b2234338990c154d1e59beb53d1a9",
       "restoredBinaries": [
         "build/libsl2.so"
       ],

@@ -3,29 +3,26 @@
   "id": "conditional-dependencies",
   "version": "0.3.1",
   "additionalData": {
+    "description": "Header-only C++ API for exposing and finding optional mod functions on Quest.",
     "url": "https://github.com/bsq-ports/ConditionalDependencies"
   },
   "workspace": {
     "scripts": {
       "build": [
-        "pwsh ./build.ps1"
+        "cmake -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -S . -B build",
+        "cmake --build build"
       ]
     },
-    "outBinaries": [],
-    "ndk": "^29.0.0",
+    "ndk": "^30.0.16248370",
     "toolchainOut": "toolchain.json",
     "cmake": false
   },
   "dependencies": {
     "scotland2": {
-      "versionRange": "*",
-      "qmod": "required"
+      "versionRange": "^0.2.0",
+      "qmod": "none"
     }
   },
-  "devDependencies": {},
   "dependenciesDirectory": "extern",
-  "sharedDirectory": "shared",
-  "compileOptions": {
-    "includePaths": [""]
-  }
+  "sharedDirectory": "shared"
 }

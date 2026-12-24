@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
   push:
     tags: ['v*']
-    branches: ['master', 'dev/*', 'feat/*', 'fix/*']
+    branches: ['master', 'qpm2', 'dev/*', 'feat/*', 'fix/*']
   pull_request:
-    branches: master
+    branches: ['master', 'qpm2']
 
 permissions:
   contents: write
@@ -20,9 +20,21 @@ jobs:
       - uses: Fernthedev/qpm-action@v2
         with:
           publish: ${{ startsWith(github.ref, 'refs/tags/v') && 'late' || '' }}
-          publish_token: ${{ secrets.QPM_TOKEN }}
+          publish_token: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.QPM_TOKEN || '' }}
       - name: Build and package
         run: qpm2 qpkg
+      - name: Check header-only package
+        shell: python
+        run: |
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          with ZipFile("conditional-dependencies.qpkg") as package:
+              headers = sorted(p.as_posix() for p in Path("shared").rglob("*.hpp"))
+              assert "shared/main.hpp" in headers
+              assert sorted(package.namelist()) == ["qpm2.qpkg.json", *headers]
+              for header in headers:
+                  assert package.read(header) == Path(header).read_bytes(), header
       - uses: actions/upload-artifact@v4
         with:
           name: conditional-dependencies
